@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "canonical": {
+    "method": "POST",
+    "path": "/v1/dashboard",
+    "query": "",
+    "timestamp": "1710000000",
+    "nonce": "nonce-1",
+    "body_hash": "abc",
+    "expected": "POST|/v1/dashboard||1710000000|nonce-1|abc"
+  },
+  "aad": {
+    "method": "POST",
+    "path": "/v1/dashboard",
+    "query": "",
+    "timestamp": "1710000000",
+    "nonce": "nonce-1",
+    "session_id": "session-1",
+    "expected": "POST|/v1/dashboard||1710000000|nonce-1|session-1"
+  }
+}
+

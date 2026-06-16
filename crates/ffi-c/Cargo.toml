@@ -1,0 +1,12 @@
+[package]
+name = "homelander_encryption_core_ffi_c"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[dependencies]
+homelander_encryption_core = { path = "../core" }
+

@@ -1,0 +1,12 @@
+[package]
+name = "homelander_encryption_core_ffi_flutter"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+path = "src/lib.rs"
+
+[dependencies]
+homelander_encryption_core = { path = "../core" }
+

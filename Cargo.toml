@@ -1,0 +1,8 @@
+[workspace]
+members = [
+  "crates/core",
+  "crates/ffi-c",
+  "crates/ffi-flutter",
+]
+resolver = "2"
+
