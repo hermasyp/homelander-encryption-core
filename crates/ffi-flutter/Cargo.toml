@@ -9,4 +9,3 @@ path = "src/lib.rs"
 
 [dependencies]
 homelander_encryption_core = { path = "../core" }
-

@@ -2,20 +2,20 @@
 
 Shared protocol contract for the Homelander mobile encryption POC.
 
-The uploaded plan targets one Rust crypto implementation consumed from Go via
-cgo and Flutter via flutter_rust_bridge. This machine does not currently have a
-Rust toolchain installed, so this repo is prepared as the standalone core repo
-with canonical vectors and Rust crate skeleton. The runnable POC in the Go and
-Flutter repos uses native fallback implementations that follow the same envelope
-and signing contract.
+This repo contains the shared Rust crypto implementation consumed from Go via
+cgo and from Flutter via Dart FFI. The FFI surface intentionally uses a compact
+JSON command API for the POC so the Go and Flutter bindings call the same Rust
+operations without maintaining duplicated crypto code.
 
 ## POC Contract
 
 - Envelope format: JSON { v: 1, data: base64url(nonce|ciphertext|tag) }
 - AAD format: METHOD|PATH|QUERY|TS|NONCE|SESSION_ID
 - Signature canonical: METHOD|PATH|QUERY|TS|NONCE|SHA256(envelope_bytes)
-- Signature algorithm in the runnable fallback: HMAC-SHA256
-- Body crypto in the runnable fallback: AES-256-GCM
+- Signature algorithm: HMAC-SHA256
+- Proof algorithm: Ed25519
+- Session derivation: X25519 Unified Model + HKDF-SHA256
+- Body crypto: AES-256-GCM
 
 ## Planned Rust Layout
 
@@ -25,7 +25,11 @@ and signing contract.
 - crates/ffi-flutter: flutter_rust_bridge API surface.
 - vectors/test-vectors.json: regression vectors consumed by all bindings.
 
-## Verification
+## Build
 
-Rust is blocked until rustc/cargo are installed on this host.
+make vectors-test
+make go-binding
+make android
 
+Android shared objects are written to
+`flutter-binding/android/src/main/jniLibs/{arm64-v8a,x86_64}`.

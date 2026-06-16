@@ -1,0 +1,13 @@
+name: homelander_encryption_core
+description: FFI binding package for the Homelander encryption Rust core.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  ffi: ^2.2.0
+  flutter:
+    sdk: flutter
+
